@@ -1,0 +1,110 @@
+{
+  "upload_type": "software",
+  "title": "snowpair: evaluation of a spaceborne cloud radar against a ground-based radar profiler and disdrometer in snowfall",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "BSD-3-Clause",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Roversi, Giacomo",
+      "affiliation": "Ca' Foscari University of Venice, and CNR-ISAC, Rome, Italy",
+      "orcid": "0000-0002-6560-2307"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bracci, Alessandro",
+      "affiliation": "CNR-ISAC, Bologna, Italy",
+      "orcid": "0000-0001-7047-6213",
+      "type": "Researcher"
+    },
+    {
+      "name": "Baldini, Luca",
+      "affiliation": "CNR-ISAC, Rome, Italy",
+      "orcid": "0000-0001-5217-1205",
+      "type": "Supervisor"
+    },
+    {
+      "name": "Sato, Kaori",
+      "affiliation": "RIAM, Kyushu University, Fukuoka, Japan",
+      "orcid": "0000-0002-9728-2299",
+      "type": "Supervisor"
+    },
+    {
+      "name": "Okamoto, Hajime",
+      "affiliation": "RIAM, Kyushu University, Fukuoka, Japan",
+      "orcid": "0000-0002-4540-1698",
+      "type": "Supervisor"
+    }
+  ],
+  "keywords": [
+    "EarthCARE",
+    "Cloud Profiling Radar",
+    "snowfall",
+    "Antarctica",
+    "Micro Rain Radar",
+    "Parsivel",
+    "validation",
+    "K2W conversion",
+    "structure function",
+    "mutual information"
+  ],
+  "description": "<p>The comparison method of Roversi et al., <em>Evaluation of EarthCARE CPR reflectivity and Doppler velocity products over coastal East Antarctica with ground-based radar and disdrometer observations</em> (Atmospheric Measurement Techniques, in preparation), at Mario Zucchelli Station.</p><ul><li><strong>The ground reference.</strong> Reflectivity and Doppler velocity of a K-band Micro Rain Radar from its Doppler spectrum corrected for the tilt of the beam, converted to the W band of the CPR bin by bin with the method of Bracci et al. (2023): a fall-speed relation fitted on a Parsivel over moving windows where the snow reaches the ground in calm air, and the ratio of the W- and K-band cross sections of snow aggregates from the database of Kuo et al. (2016). The radar is brought onto the levels of the comparison through the range weighting of the CPR.</li><li><strong>The comparison.</strong> Window averages of the ground and segment averages of five CPR products of the ESA and JAXA chains, conditional on detection, with 95 % intervals from a circular block bootstrap, then the scores and their leave-one-out ranges.</li><li><strong>The scales.</strong> The coupling of the ground window and the CPR segment through the structure functions of the reflectivity, and the choice of the window from the mutual information along the coupled family.</li></ul><p>From the public EarthCARE baselines and the ground data it carries, the package reproduces the scores of the paper and the selection of its averaging scales. The ground data of the eleven overpasses of the paper ship with the package: 1 min Doppler spectra of the MRR and 1 min size and velocity matrices of the Parsivel. The EarthCARE files, the 5 min MRR archive used by the structure functions and the range weighting of the CPR are downloaded by the user and checked against their checksums.</p><p>This is the method rather than the analysis pipeline of the paper: it carries the adopted configuration only, with no figure scripts and no sensitivity sweeps.</p><p><strong>Acknowledgement.</strong> The package was assembled from the analysis code of the paper with Claude Opus 5.5 (Anthropic), used through Claude Code: it extracted the method from a larger working repository, wrote the command-line scripts and the documentation, and checked the result against the production of the paper. The methods are those of the paper, and the decisions about what to release and the verification of the outcome are the author's.</p>",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.22923006",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.22922844",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.12547896",
+      "relation": "references",
+      "resource_type": "dataset",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.23087597",
+      "relation": "references",
+      "resource_type": "software",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.rse.2023.113630",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1175/JAMC-D-15-0130.1",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5194/gmd-18-101-2025",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5194/amt-19-3511-2026",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5194/amt-5-2661-2012",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ]
+}

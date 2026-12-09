@@ -1,0 +1,13 @@
+# The versions the numbers of the README were produced with. Anything
+# reasonably recent should work.
+numpy>=1.24
+pandas>=2.0
+xarray>=2023.1
+scipy>=1.10
+netcdf4>=1.6
+h5netcdf>=1.1
+h5py>=3.8
+geographiclib>=2.0
+# only to rebuild the ratio of the conversion from the database of Kuo
+# (python -m snowpair.kuo)
+statsmodels>=0.14

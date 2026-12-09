@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+title: "snowpair: evaluation of a spaceborne cloud radar against a ground-based radar profiler and disdrometer in snowfall"
+message: "If you use this software, please cite both the software and the paper it comes from."
+type: software
+license: BSD-3-Clause
+version: 1.0.0
+abstract: >-
+  The comparison method of an evaluation of the EarthCARE Cloud Profiling
+  Radar in the lowest kilometre at Mario Zucchelli Station, Antarctica: the
+  conversion of the spectra of a K-band Micro Rain Radar to the W band, the
+  ground and satellite averages with their bootstrap intervals, the scores
+  with their leave-one-out ranges, and the selection of the averaging
+  scales from the structure functions of the reflectivity and the mutual
+  information along the coupled windows.
+keywords:
+  - EarthCARE
+  - Cloud Profiling Radar
+  - snowfall
+  - Antarctica
+  - Micro Rain Radar
+  - Parsivel
+  - validation
+  - K2W conversion
+authors:
+  - family-names: Roversi
+    given-names: Giacomo
+    orcid: "https://orcid.org/0000-0002-6560-2307"
+    affiliation: "Ca' Foscari University of Venice, and CNR-ISAC, Rome"
+preferred-citation:
+  type: article
+  title: >-
+    Evaluation of EarthCARE CPR reflectivity and Doppler velocity products
+    over coastal East Antarctica with ground-based radar and disdrometer
+    observations
+  status: in-preparation
+  journal: "Atmospheric Measurement Techniques"
+  year: 2026
+  authors:
+    - family-names: Roversi
+      given-names: Giacomo
+    - family-names: Bracci
+      given-names: Alessandro
+    - family-names: Baldini
+      given-names: Luca
+    - family-names: Sato
+      given-names: Kaori
+    - family-names: Okamoto
+      given-names: Hajime

@@ -1,0 +1,8 @@
+# The root .gitignore excludes every .nc. The ground file is the exception:
+# Zenodo archives this folder as it stands at a release.
+!data/*.nc
+__pycache__/
+*.pyc
+# The range weighting of the CPR is downloaded by the user from the test
+# data of Orbital-Radar (README): keep the local copy out of the repository.
+data/CPR_PointTargetResponse.txt
