@@ -1,7 +1,7 @@
 {
   "upload_type": "software",
   "title": "snowpair: evaluation of a spaceborne cloud radar against a ground-based radar profiler and disdrometer in snowfall",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "license": "BSD-3-Clause",
   "access_right": "open",

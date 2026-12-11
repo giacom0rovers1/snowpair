@@ -38,8 +38,13 @@ Three sets of files are downloaded first.
 `score_overpasses.py` prints Table 3 for these baselines, with the
 leave-one-out ranges and the offset of each overpass, in about a minute.
 `select_scales.py` prints the coupled family of windows and segments, the
-mutual information along it and the window chosen, in about three minutes. Both take `--verify` to check the files against their
-checksums.
+mutual information along it and the window chosen, in about three minutes.
+Both take `--verify` to check the files against their checksums.
+
+The Doppler velocity is positive downward for the CPR and for the ground
+(up to version 1.0.0 it was positive upward).
+
+![Processing chain of the comparison](docs/method_flow.png)
 
 ## What is in it
 
@@ -85,8 +90,8 @@ baselines that are not public (BB and BD). For the public BA,
 | C-CLD Ze | 22 | 0.92 | −2.38 | 3.36 | 0.77 |
 | C-CLD+att Ze | 22 | 0.93 | −1.81 | 2.63 | 0.89 |
 | ACM-CAP Ze | 22 | 0.93 | −2.31 | 3.24 | 0.78 |
-| C-CLD Vd | 22 | 0.55 | +0.16 | 0.21 | 0.73 |
-| ACM-CAP Vd | 22 | 0.58 | +0.18 | 0.22 | 0.76 |
+| C-CLD Vd | 22 | 0.55 | −0.16 | 0.21 | 0.73 |
+| ACM-CAP Vd | 22 | 0.58 | −0.18 | 0.22 | 0.76 |
 
 The paper uses the surface clutter of the development C-FMR for the forward
 models too, and in 05898G it calls one more bin clutter at 600 m than the
@@ -95,9 +100,8 @@ public one does. That changes the scores of C-CLD by at most 0.015.
 `select_scales.py` gives the coupled family of the paper to 0.01 s, 4.14 s
 (30 km) at 60 min, and the mutual information along it within 0.007 nats
 of the paper, which computes it with C-FMR of baseline BD. The information
-of Ze does not depend on any one overpass from 60 to 120 min, and among
-these windows the information of Vd without any one overpass is highest at
-60 min (0.12 nats).
+of Ze does not depend on a single overpass from 60 to 120 min, and the paper
+adopts the shortest of these windows.
 
 ## The cross sections of the aggregates
 

@@ -33,4 +33,4 @@ from . import average, compare, cpr, ground, io, k2w, scales, scores  # noqa: F4
 
 __all__ = ["average", "compare", "cpr", "ground", "io", "k2w", "kuo", "scales", "scores"]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

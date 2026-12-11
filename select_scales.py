@@ -9,7 +9,7 @@ data/mrr_files.csv (Zenodo, doi:10.5281/zenodo.22923006, version 1.0.2).
 
 The script prints the coupled family, the segment of each ground window from
 20 to 120 min, then the mutual information along it and the window chosen
-(Sect. 3.5 and 4.1 of the paper), in about three minutes.
+(Sects. 3.4.1 and 4.1 of the paper), in about three minutes.
 """
 
 import argparse
@@ -65,8 +65,8 @@ def main(argv=None):
     print(table.round(3).to_string(index=False))
     lo, hi = scales.span(table)
     best = scales.choose(table)
-    print("\nwindows whose I(Ze) does not depend on one overpass: %g-%g min; the highest I(Vd) without any "
-          "one overpass among them: %g min, %.2f s (%.0f km)"
+    print("\nwindows whose I(Ze) does not depend on a single overpass: %g-%g min; the shortest one: "
+          "%g min, %.2f s (%.0f km)"
           % (lo, hi, best.tau, best.seconds, best.seconds * scales.GROUND_SPEED))
 
 

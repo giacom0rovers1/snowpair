@@ -2,8 +2,9 @@
 
 Each comparison point pairs the CPR average at one level of the overlap
 layer with the ground average at the same level: Ze against the MRR
-converted to the W band, Vd against the native K-band MRR. The scores are
-the squared Pearson correlation, the bias (CPR minus ground), the RMSE and
+converted to the W band, Vd against the native K-band MRR, positive downward
+on both sides: a negative bias of Vd is a CPR that sees the snow fall more
+slowly. The scores are the squared Pearson correlation, the bias (CPR minus ground), the RMSE and
 the slope of an orthogonal distance regression weighted by the 95 % intervals
 of both coordinates, with the spread they leave out (sigma_int) added in
 quadrature (`intrinsic_spread`). With few overpasses, every score
@@ -90,9 +91,9 @@ def intrinsic_spread(d):
 def odr_fit(d, intrinsic=True):
     """Slope, intercept and standard error of the slope of the ODR, and sigma_int.
 
-    With ``intrinsic`` (the method of P2 since 2026-11-12) the weights carry the
+    With ``intrinsic``, the method of the paper, the weights carry the
     spread the intervals leave out (`intrinsic_spread`); without it they are the
-    intervals alone, as up to 2026-11-12. With the intervals alone the overpasses
+    intervals alone. With the intervals alone the overpasses
     with the narrowest intervals set the line, whatever the spread of the others.
     """
     if len(d) < 3:

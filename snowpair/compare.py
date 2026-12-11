@@ -18,7 +18,7 @@ SECONDS = 4.14      # s of flight (30 km)
 
 def ground_profiles(frame, weighting, tau=TAU, delay=DELAY, path=io.GROUND_FILE):
     """Window profiles of the MRR in the K band (``mrr_K``) and converted to
-    the W band (``mrr_W``), with Vd positive upward as on the CPR side.
+    the W band (``mrr_W``), with Vd positive downward as on the CPR side.
 
     `weighting` is the range weighting of the CPR
     (:func:`snowpair.ground.range_weighting`).
@@ -31,7 +31,6 @@ def ground_profiles(frame, weighting, tau=TAU, delay=DELAY, path=io.GROUND_FILE)
     out = {}
     for band, f in (("K", None), ("W", factor)):
         lev = ground.to_levels(ground.mrr_moments(mrr, band=band, factor=f), weighting)
-        lev["Vd"] = -lev["Vd"]
         out["mrr_" + band] = average.profile(lev, "time", average.BLOCK["mrr_" + band])
     return t0, out
 

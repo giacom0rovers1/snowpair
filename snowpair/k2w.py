@@ -62,7 +62,7 @@ BOUNDS = ([0.01, 0.16], [2.90, 0.91])
 
 #: The fixed relation of the station, fitted on the class means of the
 #: Parsivel in the minutes of January to June 2025 that meet the conditions
-#: of the fit (Fig. 4b of the paper).
+#: of the fit (Fig. 5b of the paper).
 FIXED = (0.75, 0.27)
 
 #: The class of snowreach of the minutes the fit is made in (precipitation).

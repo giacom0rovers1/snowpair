@@ -5,3 +5,5 @@
 # from, so it travels as an ordinary blob.
 data/*.nc -filter -diff -merge -text
 data/*.csv -filter -diff -merge
+# The flow chart of the README, an ordinary blob for the same reason.
+docs/*.png -filter -diff -merge -text

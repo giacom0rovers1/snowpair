@@ -1,4 +1,4 @@
-"""Selection of the averaging scales (Sect. 3.5 of the paper).
+"""Selection of the averaging scales (Sect. 3.4.1 of the paper).
 
 The ground window tau and the CPR segment lambda are chosen in two steps; the
 delay of the Parsivel window is fixed beforehand by the fall of the snow
@@ -18,11 +18,11 @@ delay of the Parsivel window is fixed beforehand by the fall of the snow
 2. Information. Along the family, the mutual information between the CPR
    and the ground, I = -1/2 ln(1 - R^2) (Martin et al., 2026), the median of
    C-FMR and CPR_CLP, with its leave-one-out range: the range it spans when
-   each overpass is left out in turn. The windows considered start at the
-   shortest one from which, window by window, the lower end of the range of
-   I(Ze) does not fall below the lowest lower end of the longer windows.
-   Among them the window is the one where the information of Vd stays
-   highest when any one overpass is left out (the lower end of its range).
+   each overpass is left out in turn. The window is the shortest one whose
+   I(Ze) does not depend on a single overpass: from it on, window by window,
+   the lower end of the range of I(Ze) does not fall below the lowest lower
+   end of the longer windows. The information of Vd, given beside it, does
+   not enter the choice.
 
 Along the track the lag is counted in seconds of flight, the unit of the
 segment: profiles of C-FMR times their interval, 0.137 s (0.99 km at the
@@ -185,7 +185,8 @@ def information(pairs, products=PRODUCTS):
 
 
 def span(table):
-    """First and last tau of the windows considered (see the module)."""
+    """First and last tau of the windows whose I(Ze) does not depend on a
+    single overpass (see the module)."""
     t = table.reset_index(drop=True)
     lo = t["I_Ze_lo"].values
     ok = [k == len(t) - 1 or lo[k] >= np.nanmin(lo[k + 1:]) for k in range(len(t))]
@@ -194,8 +195,5 @@ def span(table):
 
 
 def choose(table):
-    """The window of the span where I(Vd) stays highest without any one
-    overpass, as a row of `table`."""
-    lo, hi = span(table)
-    on = table[(table.tau >= lo) & (table.tau <= hi)]
-    return on.loc[on["I_Vd_lo"].idxmax()]
+    """The shortest window of the span, as a row of `table`."""
+    return table[table.tau == span(table)[0]].iloc[0]

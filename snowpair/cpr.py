@@ -57,20 +57,22 @@ CLUTTER = (0, 9, 10)
 #: clutter for the level to enter the comparison.
 MIN_OBSERVABLE = 0.5
 
+#: `sign` brings the Doppler velocity of each product to positive downward: the
+#: products of ESA already are, that of JAXA is positive upward.
 PRODUCTS = {
     "C-FMR": dict(
-        Ze="reflectivity_corrected", Vd="doppler_velocity_best_estimate", sign=-1,
+        Ze="reflectivity_corrected", Vd="doppler_velocity_best_estimate", sign=1,
         mask=("detection_status", (5, 6, 7, 8)),
         qc_Ze=("quality_status_Ze", (0,)), qc_Vd=("quality_status_vD", (0,))),
     "CPR_CLP": dict(
-        Ze="cloud_radar_reflectivity_1km", Vd="cloud_doppler_velocity_1km", sign=1,
+        Ze="cloud_radar_reflectivity_1km", Vd="cloud_doppler_velocity_1km", sign=-1,
         mask=("cloud_mask_cpr_1km", None)),
     "C-CLD": dict(
-        Ze="reflectivity_factor_forward", Vd="doppler_velocity_forward", sign=-1,
+        Ze="reflectivity_factor_forward", Vd="doppler_velocity_forward", sign=1,
         qc_Ze=("retrieval_status", (0, 1, 2, 3)),
         qc_Vd=("doppler_velocity_quality_status", (0,))),
     "ACM-CAP": dict(
-        Ze="CPR_reflectivity_factor_forward", Vd="CPR_doppler_velocity_forward", sign=-1,
+        Ze="CPR_reflectivity_factor_forward", Vd="CPR_doppler_velocity_forward", sign=1,
         qc_Ze=("convergence_status", (0, 1)),
         observed=("CPR_reflectivity_factor", "CPR_doppler_velocity")),
 }
@@ -254,7 +256,7 @@ def _isin(da, values):
 
 
 def moments(ds, product):
-    """Ze (dBZ) and Vd (m/s, positive upward) of the valid bins of a product
+    """Ze (dBZ) and Vd (m/s, positive downward) of the valid bins of a product
     on the levels."""
     p = PRODUCTS[product]
     ze = ds[p["Ze"]]

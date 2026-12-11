@@ -9,7 +9,7 @@ on detection.
 
 The block length of each series is the optimal length of Politis and White
 (2004) with the correction of Patton et al. (2009), the median over the
-series of the scored overpasses, rounded half up (Sect. S4 of the Supplement
+series of the scored overpasses, rounded half up (Sect. S5 of the Supplement
 of the paper).
 `BLOCK` lists the lengths, in samples (minutes for the ground, profiles for
 the CPR), at the adopted window of 60 min and segment of 4.14 s.
